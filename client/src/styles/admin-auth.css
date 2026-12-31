@@ -1,0 +1,51 @@
+.admin-auth-page {
+  position: relative;
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  overflow: hidden;
+  padding: 28px;
+  color: #2a1a13;
+  background: radial-gradient(ellipse at 16% 15%, rgba(198,161,91,.2), transparent 34%), linear-gradient(135deg, #f5ebdd, #ead7c3);
+  font-family: 'DM Sans', Arial, sans-serif;
+}
+.admin-auth-page *, .admin-auth-page *::before, .admin-auth-page *::after { box-sizing: border-box; }
+.admin-auth-decoration { position: absolute; right: -9vw; bottom: -16vh; width: min(48vw, 680px); aspect-ratio: 1; overflow: hidden; border: 1px solid rgba(198,161,91,.24); border-radius: 50%; opacity: .24; transform: rotate(-12deg); }
+.admin-auth-decoration::after { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(36,22,16,.5), rgba(245,235,221,.12)); content: ''; }
+.admin-auth-decoration img { width: 100%; height: 100%; object-fit: cover; }
+.admin-auth-card { position: relative; z-index: 1; width: min(100%, 448px); padding: 36px 40px 28px; border: 1px solid rgba(118,78,55,.2); border-radius: 22px; background: rgba(255,251,246,.95); box-shadow: 0 22px 70px rgba(52,31,19,.2), inset 0 1px #fff; }
+.admin-auth-brand { display: flex; align-items: center; gap: 12px; width: fit-content; margin-bottom: 34px; color: #2a1a13; text-decoration: none; }
+.admin-auth-brand img { width: 58px; height: 58px; object-fit: contain; }
+.admin-auth-brand strong { display: block; color: #2c1a11; font: italic 700 22px/1.1 'Playfair Display', Georgia, serif; white-space: nowrap; }
+.admin-auth-brand em { color: #b78938; }
+.admin-auth-brand small { display: block; margin-top: 5px; color: #76675e; font-size: 9px; letter-spacing: .25em; }
+.admin-auth-eyebrow { display: flex; align-items: center; gap: 6px; margin: 0 0 9px; color: #7c5d2d; font-size: 10px; font-weight: 800; letter-spacing: .13em; }
+.admin-auth-card h1 { margin: 0; color: #321b11; font: 700 32px/1.16 'Playfair Display', Georgia, serif; }
+.admin-auth-copy { margin: 8px 0 24px; color: #716158; font-size: 14px; }
+.admin-auth-card form { display: grid; gap: 9px; }
+.admin-auth-card label { margin-top: 5px; color: #38261b; font-size: 12px; font-weight: 700; }
+.admin-auth-card input { width: 100%; height: 46px; padding: 0 13px; border: 1px solid #ddcdbd; border-radius: 10px; outline: none; color: #241610; background: #fffdfb; font: 14px 'DM Sans', Arial, sans-serif; }
+.admin-auth-card input:focus { border-color: #a67835; box-shadow: 0 0 0 3px rgba(198,161,91,.18); }
+.admin-auth-password { position: relative; display: block; width: 100%; }
+.admin-auth-password input { padding-right: 48px; }
+.admin-auth-password-toggle { position: absolute; top: 50%; right: 5px; display: grid; width: 36px; height: 36px; place-items: center; padding: 0; transform: translateY(-50%); border: 0; border-radius: 8px; color: #76552e; background: transparent; cursor: pointer; transition: color 180ms ease, background-color 180ms ease; }
+.admin-auth-password-toggle:hover { color: #4b2c17; background: rgba(198,161,91,.12); }
+.admin-auth-password-toggle:focus-visible { outline: 2px solid #a67835; outline-offset: 1px; }
+.admin-auth-submit { display: flex; width: 100%; min-height: 47px; align-items: center; justify-content: center; gap: 9px; margin-top: 13px; border: 1px solid #5d3c20; border-radius: 11px; color: #fffaf3; background: linear-gradient(110deg,#80511f,#5c3518); box-shadow: 0 5px 12px rgba(71,43,20,.18); font: 700 14px 'DM Sans',Arial,sans-serif; cursor: pointer; }
+.admin-auth-submit:hover:not(:disabled) { filter: brightness(1.07); }
+.admin-auth-submit:disabled { opacity: .58; cursor: not-allowed; }
+.admin-auth-message { margin: 5px 0 0; color: #9e3023; font-size: 12px; }
+.admin-auth-footnote { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 20px 0 0; color: #796a5f; font-size: 11px; }
+.admin-auth-return { display: block; width: fit-content; margin: 15px auto 0; color: #624322; font-size: 11px; text-decoration: none; }
+.admin-auth-return:hover { text-decoration: underline; }
+.admin-app .admin-logout-error { margin: 6px 13px; color: #ffb6a7; font-size: 11px; }
+@media (max-width: 500px) {
+  .admin-auth-page { padding: 16px; }
+  .admin-auth-card { padding: 28px 23px 24px; border-radius: 18px; }
+  .admin-auth-brand { margin-bottom: 27px; }
+  .admin-auth-card h1 { font-size: 29px; }
+  .admin-auth-decoration { right: -36vw; bottom: -12vh; width: 90vw; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .admin-auth-password-toggle { transition: none; }
+}

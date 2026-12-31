@@ -1,0 +1,48 @@
+node_modules/
+dist/
+coverage/
+.next/
+_next/
+server/.env
+.env
+.env.*
+!.env.example
+!server/.env.example
+!client/.env.example
+
+# Local snapshots, browser profiles, QA captures, and generated release files
+.*backup*/
+.*-profile/
+.*-artifacts/
+*-screenshots/
+/artifacts/
+*.bak
+*.log
+*.zip
+
+# Local editor configuration
+.vscode/
+
+# Temporary QA screenshots and scripts in project root
+/*.png
+/*.cjs
+/*.mjs
+
+# Historical development snapshots
+.featured-creations-followup-20261226-213300/
+
+# Backup and pre-change source files
+*.bak
+*.before-*
+
+# Local browser preview and verification profiles
+client/.preview-harness/
+
+# Temporary test scripts
+**/*.temp.mjs
+
+# Local browser verification profile and session data
+client/.browser-verification/
+
+# QA screenshots and captures
+docs/qa/*.png

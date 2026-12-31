@@ -1,0 +1,67 @@
+.original-home-shell {
+  width: 100%;
+  height: 100vh;
+  min-height: 100vh;
+  overflow: hidden;
+  background: #190f0b;
+}
+.original-home-frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 100vh;
+  border: 0;
+  background: #190f0b;
+}
+.original-home-shell.original-home-nav-only {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  height: 88px;
+  min-height: 88px;
+  overflow: hidden;
+  background-color: rgba(57, 39, 30, .58);
+  background-image: linear-gradient(115deg, rgba(255,255,255,.08), transparent 38%, rgba(255,255,255,.025) 72%, transparent);
+  border-bottom: 1px solid rgba(215, 188, 124, .4);
+  box-shadow: 0 4px 16px rgba(38, 25, 18, .1);
+  -webkit-backdrop-filter: blur(8px) saturate(115%);
+  backdrop-filter: blur(8px) saturate(115%);
+  transition: background-color .28s ease, box-shadow .28s ease, border-color .28s ease;
+}
+.original-home-nav-only .original-home-frame {
+  height: 88px;
+  min-height: 88px;
+  background: transparent;
+}
+.original-home-shell.original-home-nav-only.original-home-nav-scrolled {
+  background-color: rgba(49, 33, 26, .72);
+  border-bottom-color: rgba(215, 188, 124, .5);
+  box-shadow: 0 6px 19px rgba(38, 25, 18, .15);
+}
+.original-home-shell.original-home-nav-only.original-home-mobile-menu-open,
+.original-home-nav-only.original-home-mobile-menu-open .original-home-frame {
+  height: 100vh;
+  min-height: 100vh;
+}
+@keyframes original-home-nav-entrance {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .original-home-shell.original-home-nav-only:not(.original-home-mobile-menu-open) {
+    animation: original-home-nav-entrance .48s cubic-bezier(.2,.7,.2,1) both;
+  }
+}
+@media (max-width: 767px) {
+  .original-home-shell.original-home-nav-only,
+  .original-home-nav-only .original-home-frame {
+    height: 76px;
+    min-height: 76px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .original-home-shell.original-home-nav-only {
+    animation: none;
+    transition: none;
+  }
+}
