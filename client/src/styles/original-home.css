@@ -53,10 +53,29 @@
   }
 }
 @media (max-width: 767px) {
+  .original-home-shell {
+    height: 100svh;
+    min-height: 100svh;
+  }
+  .original-home-frame { min-height: 100svh; }
   .original-home-shell.original-home-nav-only,
   .original-home-nav-only .original-home-frame {
     height: 76px;
     min-height: 76px;
+  }
+}
+@supports (height: 100dvh) {
+  @media (max-width: 767px) {
+    .original-home-shell {
+      height: 100dvh;
+      min-height: 100dvh;
+    }
+    .original-home-frame { min-height: 100dvh; }
+    .original-home-shell.original-home-nav-only.original-home-mobile-menu-open,
+    .original-home-nav-only.original-home-mobile-menu-open .original-home-frame {
+      height: 100dvh;
+      min-height: 100dvh;
+    }
   }
 }
 @media (prefers-reduced-motion: reduce) {
