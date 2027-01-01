@@ -19,4 +19,10 @@ function normalizeApiBase(value) {
   }
 }
 
-export const apiBase = normalizeApiBase(import.meta.env?.VITE_API_URL);
+export function resolveApiBase(value, isProduction = import.meta.env?.PROD === true) {
+  // Production admin auth relies on the same-origin Vercel API rewrite so
+  // browsers persist and send the HttpOnly, SameSite=Strict session cookie.
+  return isProduction ? '/api' : normalizeApiBase(value);
+}
+
+export const apiBase = resolveApiBase(import.meta.env?.VITE_API_URL);
