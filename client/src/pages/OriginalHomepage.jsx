@@ -2,31 +2,10 @@ import React, { useCallback, useEffect, useRef } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { apiBase as homepageApiBase } from '../services/apiBase.js';
 import '../styles/original-home.css';
 
 gsap.registerPlugin(ScrollTrigger);
-
-function safeHomepageApiBase(value) {
-  const configured = typeof value === 'string' ? value.trim() : '';
-  if (!configured) return '/api';
-  if (configured.startsWith('/') && !configured.startsWith('//')) {
-    const url = new URL(configured, window.location.origin);
-    return url.pathname.replace(/\/+$/, '') || '/api';
-  }
-  try {
-    const url = new URL(configured);
-    if (url.protocol !== 'http:' && url.protocol !== 'https:') return '/api';
-    url.username = '';
-    url.password = '';
-    url.search = '';
-    url.hash = '';
-    return `${url.origin}${url.pathname}`.replace(/\/+$/, '');
-  } catch {
-    return '/api';
-  }
-}
-
-const homepageApiBase = safeHomepageApiBase(import.meta.env?.VITE_API_URL);
 
 const orderingLabels = new Set([
   'order now',

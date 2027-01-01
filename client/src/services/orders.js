@@ -1,4 +1,4 @@
-const apiBase = (import.meta.env?.VITE_API_URL || 'http://localhost:5000/api').replace(/\/+$/, '');
+import { apiBase } from './apiBase.js';
 
 async function request(path, options) {
   let response;

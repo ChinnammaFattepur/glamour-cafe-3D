@@ -1,6 +1,5 @@
 import { notifyAdminSessionExpired } from './adminAuth.js';
-
-const apiBase = (import.meta.env?.VITE_API_URL || '/api').replace(/\/+$/, '');
+import { apiBase } from './apiBase.js';
 
 async function adminUserRequest(path, options = {}) {
   let response;

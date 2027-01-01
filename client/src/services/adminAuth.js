@@ -1,4 +1,4 @@
-const apiBase = (import.meta.env?.VITE_API_URL || '/api').replace(/\/+$/, '');
+import { apiBase } from './apiBase.js';
 
 export const ADMIN_SESSION_EXPIRED_EVENT = 'glamour:admin-session-expired';
 
