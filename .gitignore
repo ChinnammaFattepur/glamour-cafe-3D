@@ -3,6 +3,8 @@ dist/
 coverage/
 .next/
 _next/
+!client/public/_next/
+!client/public/_next/**
 server/.env
 .env
 .env.*
