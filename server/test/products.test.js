@@ -25,7 +25,10 @@ async function startApi(t, { productRecords = products } = {}) {
       menuFindCalls += 1;
       const matches = productRecords.filter((item) =>
         item.isActive === filter.isActive &&
-        item.isFeatured === filter.isFeatured &&
+        filter.$or.some((clause) =>
+          clause.isFeatured === true
+            ? item.isFeatured === true
+            : clause.isFeatured.$exists === false && item.isFeatured === undefined) &&
         (!filter.categoryId || item.categoryId === filter.categoryId));
       return queryResult(matches);
     },
@@ -79,6 +82,38 @@ test('featured products can be filtered by category and reject malformed categor
   assert.equal((await filtered.json()).products.length, 1);
   const invalid = await fetch(`${api.baseUrl}/featured?category=`);
   assert.equal(invalid.status, 400);
+});
+
+test('featured endpoint includes active legacy records without a featured flag and preserves their image', async (t) => {
+  const legacyProduct = {
+    _id: 'legacy-latte', name: 'Legacy Latte', description: 'Classic milk coffee', price: 240,
+    image: './assets/images/gallery-latte-art.png', isActive: true,
+  };
+  const api = await startApi(t, { productRecords: [...products, legacyProduct] });
+  const response = await fetch(`${api.baseUrl}/featured`);
+  assert.equal(response.status, 200);
+  assert.deepEqual((await response.json()).products, [{
+    id: 'featured-coffee',
+    name: 'Featured Coffee',
+    description: 'House espresso',
+    price: 180,
+    image: '/assets/coffee.jpg',
+    gallery: ['/assets/coffee-closeup.jpg'],
+    categoryId: 'coffee',
+    categoryName: 'Coffee',
+    isFeatured: true,
+    isAvailable: true,
+  }, {
+    id: 'legacy-latte',
+    name: 'Legacy Latte',
+    description: 'Classic milk coffee',
+    price: 240,
+    image: './assets/images/gallery-latte-art.png',
+    categoryId: null,
+    categoryName: '',
+    isFeatured: true,
+    isAvailable: true,
+  }]);
 });
 
 test('featured endpoint returns a real empty list without querying all active menu products', async (t) => {

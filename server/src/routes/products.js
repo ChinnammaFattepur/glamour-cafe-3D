@@ -12,7 +12,7 @@ function serializeProduct(item, categories) {
     ...(Array.isArray(item.gallery) && item.gallery.length ? { gallery: item.gallery } : {}),
     categoryId: item.categoryId || null,
     categoryName: categories.get(item.categoryId) || '',
-    isFeatured: Boolean(item.isFeatured),
+    isFeatured: item.isFeatured === true || item.isFeatured === undefined,
     isAvailable: Boolean(item.isActive),
   };
 }
@@ -28,7 +28,10 @@ export function createProductsRouter({ menuItems = MenuItem, menuCategories = Me
 
     try {
       const categoryId = req.query.category?.trim();
-      const featuredFilter = { isActive: true, isFeatured: true };
+      const featuredFilter = {
+        isActive: true,
+        $or: [{ isFeatured: true }, { isFeatured: { $exists: false } }],
+      };
       if (categoryId) {
         featuredFilter.categoryId = categoryId;
       }
