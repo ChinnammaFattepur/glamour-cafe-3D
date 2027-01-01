@@ -7,6 +7,33 @@ import '../styles/original-home.css';
 
 gsap.registerPlugin(ScrollTrigger);
 
+const homepagePerformanceStyles = `
+  @media (min-width: 680px) {
+    [data-glamour-desktop-single-line] {
+      display: flex !important;
+      align-items: baseline;
+      justify-content: center;
+      flex-wrap: nowrap;
+      gap: .2em;
+      max-width: 100%;
+      white-space: nowrap;
+      font-size: clamp(2.5rem, 6vw, 6rem) !important;
+    }
+    [data-glamour-desktop-single-line] > div:first-child {
+      display: inline-block !important;
+      flex: 0 0 auto;
+    }
+    [data-glamour-desktop-single-line] > span.italic {
+      flex: 0 0 auto;
+    }
+  }
+  @media (max-width: 480px) {
+    [data-glamour-desktop-single-line] {
+      font-size: clamp(2rem, 9vw, 2.5rem) !important;
+    }
+  }
+`;
+
 const orderingLabels = new Set([
   'order now',
   'order online',
@@ -116,6 +143,15 @@ export default function OriginalHomepage({ navigationOnly = false }) {
       });
       return;
     }
+    if (!document.querySelector('[data-glamour-home-performance-style]')) {
+      const style = document.createElement('style');
+      style.dataset.glamourHomePerformanceStyle = 'true';
+      style.textContent = homepagePerformanceStyles;
+      document.head.append(style);
+    }
+    const desktopSingleLineHeading = [...document.querySelectorAll('h2')].find((heading) =>
+      heading.textContent.includes('Ready for a') && heading.textContent.includes('Cup of Magic?'));
+    if (desktopSingleLineHeading) desktopSingleLineHeading.dataset.glamourDesktopSingleLine = 'true';
     navObserverRef.current?.disconnect();
     featuredMutationObserverRef.current?.disconnect();
     featuredScrollTriggersRef.current.forEach((trigger) => trigger.kill());
