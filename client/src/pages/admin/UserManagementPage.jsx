@@ -84,6 +84,7 @@ export default function UserManagementPage() {
     } catch (loadError) {
       setAccountsError(loadError.message || 'Managed accounts could not be loaded.');
     } finally {
+      setAccountsLoaded(true);
       setLoadingAccounts(false);
     }
   }, []);

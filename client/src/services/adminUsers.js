@@ -19,7 +19,7 @@ async function adminUserRequest(path, options = {}) {
 }
 
 export async function getAdminUsers() {
-  const data = await adminUserRequest('/');
+  const data = await adminUserRequest('');
   return Array.isArray(data.accounts) ? data.accounts : [];
 }
 
@@ -41,6 +41,6 @@ export async function updateAdminUser(id, updates) {
 }
 
 export async function createAdminUser(account) {
-  const data = await adminUserRequest('/', { method: 'POST', body: JSON.stringify(account) });
+  const data = await adminUserRequest('', { method: 'POST', body: JSON.stringify(account) });
   return data.admin;
 }

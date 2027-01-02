@@ -44,6 +44,8 @@ test('account management service lists and updates accounts through the existing
   assert.equal(passwordReset.id, 'managed');
   assert.equal(updated.isActive, false);
   assert.deepEqual(requests.map(({ options }) => options.method || 'GET'), ['GET', 'POST', 'PATCH', 'PATCH', 'PATCH']);
+  assert.equal(requests[0].url, '/api/admin/users');
+  assert.equal(requests[1].url, '/api/admin/users');
   assert.equal(requests.every(({ options }) => options.credentials === 'include'), true);
   assert.equal(requests.every(({ options }) => options.headers['X-Glamour-Admin'] === '1'), true);
   assert.equal(JSON.parse(requests[1].options.body).password, 'a-long-local-password');
